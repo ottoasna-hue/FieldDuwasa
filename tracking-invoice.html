@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OWSPS - Track Application & Invoice</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            color: #12345b;
+            background: #f3f8fd;
+            min-height: 100vh;
+        }
+        header {
+            height: 75px;
+            padding: 0 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #06458f;
+            color: white;
+        }
+        .logo { font-size: 21px; font-weight: bold; }
+        nav { display: flex; gap: 25px; }
+        nav a { color: white; text-decoration: none; font-size: 14px; }
+        nav a:hover { text-decoration: underline; }
+        .buttons { display: flex; gap: 10px; }
+        .buttons a {
+            padding: 10px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+        }
+        .login { border: 1px solid white; }
+        .register, .apply { background: #0795ee; }
+
+        .page-wrap {
+            max-width: 640px;
+            margin: 50px auto;
+            padding: 0 20px 60px;
+        }
+        .track-card {
+            background: white;
+            border-radius: 14px;
+            padding: 35px;
+            box-shadow: 0 15px 40px #0002;
+            border: 1px solid #e4eaf1;
+        }
+        .track-card small {
+            color: #27baff;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 12px;
+        }
+        .track-card h1 {
+            font-size: 28px;
+            color: #092f62;
+            margin: 10px 0 8px;
+        }
+        .track-card .sub {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        .track-form {
+            display: flex;
+            gap: 0;
+        }
+        .track-form input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+            outline: none;
+            font-size: 15px;
+        }
+        .track-form input:focus { border-color: #0877c9; }
+        .track-form button {
+            padding: 15px 28px;
+            border: 0;
+            background: #0877c9;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 0 8px 8px 0;
+        }
+        .track-form button:hover { background: #06458f; }
+
+        .track-result {
+            display: none;
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .track-result.found {
+            background: #eaf6ff;
+            border: 1px solid #b9e2ff;
+            color: #06458f;
+        }
+        .track-result.notfound {
+            background: #fdecea;
+            border: 1px solid #f5c6c0;
+            color: #c0392b;
+        }
+        .invoice-box {
+            margin-top: 16px;
+            background: #f6fafc;
+            border: 1px solid #dfeaf3;
+            padding: 16px;
+            border-radius: 10px;
+        }
+        .invoice-box strong { display: block; margin-bottom: 8px; }
+        .material-line {
+            font-size: 13px;
+            color: #12345b;
+            padding: 4px 0;
+            border-bottom: 1px solid #eef2f7;
+        }
+        .invoice-total {
+            margin-top: 12px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .download-btn {
+            display: inline-block;
+            margin-top: 16px;
+            background: #0c6fc4;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .download-btn:hover { background: #06458f; }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-left: 6px;
+        }
+        .status-badge.completed {
+            background: #e3f8ec;
+            color: #1a9c5e;
+        }
+        .status-badge.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .status-badge.other {
+            background: #eaf6ff;
+            color: #0877c9;
+        }
+
+        .links {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 14px;
+            color: #718096;
+        }
+        .links a { color: #0877c9; }
+
+        footer {
+            padding: 30px 8%;
+            background: #032d69;
+            color: white;
+            text-align: center;
+        }
+        footer p { margin-top: 6px; color: #b7cee5; font-size: 13px; }
+
+        @media (max-width: 600px) {
+            nav { display: none; }
+            .track-form { flex-direction: column; }
+            .track-form input {
+                border-right: 1px solid #ddd;
+                border-radius: 8px;
+                margin-bottom: 10px;
+            }
+            .track-form button { border-radius: 8px; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">💧 OWSPS</div>
+        <nav>
+            <a href="1-application-form.html">Apply</a>
+            <a href="4-tracking-invoice.html">Track Application</a>
+            <a href="3-registration-login.html">Staff Login</a>
+        </nav>
+        <div class="buttons">
+            <a href="1-application-form.html" class="apply">Apply Water Service →</a>
+            <a href="3-registration-login.html" class="login">Login</a>
+            <a href="3-registration-login.html" class="register">Register</a>
+        </div>
+    </header>
+
+    <div class="page-wrap">
+        <div class="track-card">
+            <small>APPLICATION TRACKING</small>
+            <h1>Where is your application?</h1>
+            <p class="sub">Enter your tracking number to check your application status and download the invoice when completed.</p>
+
+            <div class="track-form">
+                <input type="text" id="pageTrackInput" placeholder="Enter tracking number (e.g. OWSPS-123456)">
+                <button onclick="trackApplication()">Track</button>
+            </div>
+
+            <div id="pageTrackResult" class="track-result"></div>
+        </div>
+
+        <p class="links">
+            Need a new connection?
+            <a href="1-application-form.html">Apply for water service</a> ·
+            Staff?
+            <a href="3-registration-login.html">Login / Register</a>
+        </p>
+    </div>
+
+    <footer>
+        <h2>💧 OWSPS</h2>
+        <p>Municipal Water Authority</p>
+        <p>© 2026 OWSPS. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function getApplications() {
+            return JSON.parse(localStorage.getItem('owsps_applications') || '[]');
+        }
+
+        function formatCurrency(n) {
+            return 'Tshs ' + Number(n || 0).toFixed(2);
+        }
+
+        function buildInvoiceData(app) {
+            var materials = (app.materials || []).map(function (m) {
+                return [m.name, m.qty, m.unit, formatCurrency(m.price), formatCurrency(m.lineTotal)].join(' | ');
+            });
+            var invoiceText = [
+                'OWSPS Automated Invoice',
+                'Tracking Number: ' + app.trackingNo,
+                'Applicant: ' + (app.applicantName || 'N/A'),
+                'Service: ' + (app.serviceType || 'N/A'),
+                '',
+                'Materials:',
+                materials.length ? materials.join('\n') : 'No materials selected.',
+                '',
+                'Total Estimated Cost: ' + formatCurrency(app.estimatedCost || 0),
+                '',
+                'Status: Completed'
+            ].join('\n');
+
+            var blob = new Blob([invoiceText], { type: 'text/plain;charset=utf-8' });
+            return {
+                text: invoiceText,
+                url: URL.createObjectURL(blob),
+                filename: 'invoice-' + app.trackingNo + '.txt'
+            };
+        }
+
+        function trackApplication() {
+            var input = document.getElementById('pageTrackInput');
+            var result = document.getElementById('pageTrackResult');
+            var value = input.value.trim();
+
+            if (!value) {
+                result.className = 'track-result notfound';
+                result.innerHTML = 'Please enter a tracking number.';
+                result.style.display = 'block';
+                return;
+            }
+
+            var apps = getApplications();
+            var app = apps.find(function (a) { return a.trackingNo === value; });
+
+            if (!app) {
+                result.className = 'track-result notfound';
+                result.innerHTML = 'No application found with that tracking number.';
+                result.style.display = 'block';
+                return;
+            }
+
+            var statusText = (app.status === 'Completed' || app.status === 'Approved') ? 'Completed' : app.status;
+            var isCompleted = statusText === 'Completed';
+            var badgeClass = isCompleted ? 'completed' : (statusText.indexOf('Pending') !== -1 ? 'pending' : 'other');
+
+            if (isCompleted) {
+                var invoice = buildInvoiceData(app);
+                var materialsHtml = (app.materials && app.materials.length)
+                    ? app.materials.map(function (m) {
+                        return '<div class="material-line">' + m.name + ' — ' + m.qty + ' ' + m.unit + ' — ' + formatCurrency(m.lineTotal) + '</div>';
+                    }).join('')
+                    : '<div class="material-line">No materials recorded.</div>';
+
+                result.className = 'track-result found';
+                result.innerHTML =
+                    'Application <strong>' + value + '</strong> status: ' +
+                    '<span class="status-badge ' + badgeClass + '">' + statusText + '</span><br><br>' +
+                    '<div class="invoice-box">' +
+                        '<strong>Automated Invoice</strong>' +
+                        materialsHtml +
+                        '<div class="invoice-total">Total: ' + formatCurrency(app.estimatedCost || 0) + '</div>' +
+                    '</div>' +
+                    '<a href="' + invoice.url + '" download="' + invoice.filename + '" class="download-btn">Download Invoice</a>';
+            } else {
+                result.className = 'track-result found';
+                result.innerHTML =
+                    'Application <strong>' + value + '</strong> status: ' +
+                    '<span class="status-badge ' + badgeClass + '">' + app.status + '</span>';
+            }
+            result.style.display = 'block';
+        }
+
+        // Allow Enter key to trigger track
+        document.getElementById('pageTrackInput').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') trackApplication();
+        });
+    </script>
+</body>
+</html>

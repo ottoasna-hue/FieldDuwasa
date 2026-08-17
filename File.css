@@ -1,0 +1,39 @@
+/* Existing styles remain unchanged */
+
+/* Application Form Section */
+.form-section {
+  padding: 70px 8%;
+  background: #f3f8fd;
+}
+
+.form-section h2 {
+  margin: 12px 0;
+  font-size: 28px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+}
+
+label {
+  margin-top: 10px;
+}
+
+input, select, button {
+  padding: 10px;
+  margin-top: 5px;
+}
+
+button {
+  background: #0877c9;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #06458f;
+}

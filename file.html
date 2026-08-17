@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OWSPS - Water Authority</title>
+  <link rel="stylesheet" href="final.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">💧 OWSPS</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#apply">Apply</a>
+    <a href="#track">Track</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <small>WELCOME TO OWSPS</small>
+    <h1>Quality Water<br><span>Better Life</span></h1>
+    <p>Apply, track and manage your water service applications online. Fast, transparent and reliable.</p>
+    <div class="hero-buttons">
+      <!-- Redirect to form and tracking sections -->
+      <a href="#apply" class="apply">Apply Water Service →</a>
+      <a href="#track" class="track">Track Application</a>
+    </div>
+  </div>
+  <div class="water">
+    <div class="drop">💧</div>
+    <div class="circle"></div>
+  </div>
+</section>
+
+<section class="features">
+  <div><b>📄 Apply Online</b><p>Submit your application easily.</p></div>
+  <div><b>🔍 Track Status</b><p>Track your application in real time.</p></div>
+  <div><b>📑 Get Invoice</b><p>View and download your invoice.</p></div>
+  <div><b>🛡️ Secure & Reliable</b><p>Your information is protected.</p></div>
+</section>
+
+<section class="about" id="about">
+  <small>OUR IMPACT</small>
+  <h2>Making a Difference Every Day</h2>
+  <p>Modern water services for our community.</p>
+  <div class="stats">
+    <div><strong>24,857</strong><span>Applications</span></div>
+    <div><strong>18,642</strong><span>Completed</span></div>
+    <div><strong>3,214</strong><span>Pending</span></div>
+    <div><strong>36,500</strong><span>Connections</span></div>
+  </div>
+</section>
+
+<!-- Application Form Section -->
+<section class="form-section" id="apply">
+  <small>APPLICATION FORM</small>
+  <h2>Apply for Water Service</h2>
+  <form id="applicationForm">
+    <label>Service Type:</label>
+    <select required>
+      <option>Water Only</option>
+      <option>Water and Sewer</option>
+    </select>
+    <label>Full Name:</label>
+    <input type="text" required>
+    <label>Phone Number:</label>
+    <input type="text" pattern="255[0-9]{9}" required>
+    <label>Street:</label>
+    <input type="text" required>
+    <label>Category:</label>
+    <select required>
+      <option>Domestic</option>
+      <option>Commercial</option>
+      <option>Institution</option>
+      <option>Industrial</option>
+      <option>Kiosk</option>
+      <option>Other</option>
+    </select>
+    <button type="submit">Submit Application</button>
+  </form>
+</section>
+
+<!-- Tracking Section -->
+<section class="track-section" id="track">
+  <div>
+    <small>APPLICATION TRACKING</small>
+    <h2>Where is your application?</h2>
+    <p>Enter your tracking number to check your application status.</p>
+  </div>
+  <div class="track-form">
+    <input type="text" id="trackingNumber" placeholder="Enter tracking number">
+    <button onclick="trackApplication()">Track</button>
+  </div>
+  <div id="statusResult"></div>
+  <div id="invoiceResult"></div>
+</section>
+
+<footer>
+  <h2>💧 OWSPS</h2>
+  <p>Municipal Water Authority</p>
+  <p>© 2026 OWSPS. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.getElementById('applicationForm').addEventListener('submit', e => {
+  e.preventDefault();
+  alert("Application submitted! Tracking number has been emailed to you.");
+});
+
+function trackApplication(){
+  const num = document.getElementById('trackingNumber').value;
+  if(num){
+    document.getElementById('statusResult').innerHTML = "Status: Completed";
+    document.getElementById('invoiceResult').innerHTML = "<a href='invoice.pdf' download>Download Invoice</a>";
+  } else {
+    alert("Please enter a tracking number.");
+  }
+}
+</script>
+
+</body>
+</html>

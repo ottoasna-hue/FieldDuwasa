@@ -1,0 +1,954 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OWSPS - Water Authority</title>
+    <link rel="stylesheet" href="field3.css">
+</head>
+<body>
+
+<!-- ============ PUBLIC PAGE ============ -->
+<div id="publicPage">
+<header>
+    <div class="logo">💧 OWSPS</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#track">Track Application</a>
+    </nav>
+    <div class="buttons">
+        <a href="#apply" class="apply">Apply Water Service →</a>
+      <a href="#track" class="track">Track Application</a>
+        <a href="#" class="login">Login</a>
+        <a href="#" class="register">Register</a>
+    </div>
+</header>
+<section class="hero" id="home">
+    <div class="hero-text">
+        <small>WELCOME TO ONLINE WATER SERVICE APPLICATION</small>
+        <h1>Quality Water<br><span>Better Life</span></h1>
+        <p>
+            Apply, track and manage your water service
+            applications online. Fast, transparent and reliable.
+        </p>
+    </div>
+    <div class="water">
+        <div class="drop">💧</div>
+        <div class="circle"></div>
+    </div>
+</section>
+<section class="features">
+    <div>
+        <b>📄 Apply Online</b>
+        <p>Submit your application easily.</p>
+    </div>
+    <div>
+        <b>🔍 Track Status</b>
+        <p>Track your application in real time.</p>
+    </div>
+    <div>
+        <b>📑 Get Invoice</b>
+        <p>View and download your invoice.</p>
+    </div>
+    <div>
+        <b>🛡️ Secure & Reliable</b>
+        <p>Your information is protected.</p>
+    </div>
+</section>
+<section class="about" id="about">
+    <small>OUR IMPACT</small>
+    <h2>Making a Difference Every Day</h2>
+    <p>Modern water services for our community.</p>
+    <div class="stats">
+        <div><strong>24,857</strong><span>Applications</span></div>
+        <div><strong>18,642</strong><span>Completed</span></div>
+        <div><strong>3,214</strong><span>Pending</span></div>
+        <div><strong>36,500</strong><span>Connections</span></div>
+    </div>
+</section>
+<section class="track-section" id="track">
+    <div>
+        <small>APPLICATION TRACKING</small>
+        <h2>Where is your application?</h2>
+        <p>Enter your tracking number to check your application status.</p>
+    </div>
+    <div class="track-form">
+        <input type="text" id="pageTrackInput" placeholder="Enter tracking number">
+        <button onclick="trackApplication('pageTrackInput','pageTrackResult')">Track</button>
+    </div>
+    <div id="pageTrackResult" class="track-result"></div>
+</section>
+<footer>
+    <h2>💧 OWSPS</h2>
+    <p>Municipal Water Authority</p>
+    <p>© 2026 OWSPS. All Rights Reserved.</p>
+</footer>
+</div>
+
+<!-- Apply Application Modal -->
+<div class="modal-overlay" id="applyModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('applyModal')">&times;</button>
+        <h2>Water Service Application</h2>
+        <p class="modal-sub">Fill in your details to apply for a water service connection.</p>
+
+        <form id="applyForm" onsubmit="submitApplication(event)">
+            <label for="appName">Full Name</label>
+            <input type="text" id="appName" placeholder="Enter your full name" required>
+
+            <label for="appEmail">Email Address</label>
+            <input type="email" id="appEmail" placeholder="Enter your email" required>
+
+            <label for="appPhone">Phone Number</label>
+            <input type="tel" id="appPhone" placeholder="Enter your phone number" required>
+
+            <label for="appAddress">Physical Address</label>
+            <input type="text" id="appAddress" placeholder="Enter your address" required>
+
+            <label for="appService">Service Type</label>
+            <select id="appService" required>
+                <option value="">Select service type</option>
+                <option value="New Connection">New Connection</option>
+                <option value="Reconnection">Reconnection</option>
+                <option value="Repair">Repair</option>
+                <option value="Disconnection">Disconnection</option>
+            </select>
+
+            <button type="submit" class="modal-submit">Submit Application</button>
+        </form>
+
+        <div id="applyConfirmation" class="apply-confirmation"></div>
+    </div>
+</div>
+
+<!-- Staff Registration Modal (Surveyor / In-Charge) -->
+<div class="modal-overlay" id="registerModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+        <h2>Staff Registration</h2>
+        <p class="modal-sub">For Surveyors and In-Charge officers only.</p>
+
+        <form id="registerForm" onsubmit="registerUser(event)">
+            <label for="regRole">Role</label>
+            <select id="regRole" required>
+                <option value="">Select your role</option>
+                <option value="surveyor">Surveyor</option>
+                <option value="incharge">In-Charge</option>
+            </select>
+
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" placeholder="Enter your full name" required>
+
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" placeholder="Enter your email" required>
+
+            <label for="regPhone">Phone Number</label>
+            <input type="tel" id="regPhone" placeholder="Enter your phone number" required>
+
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" placeholder="Create a password" required minlength="4">
+
+            <label for="regConfirm">Confirm Password</label>
+            <input type="password" id="regConfirm" placeholder="Re-enter password" required minlength="4">
+
+            <button type="submit" class="modal-submit">Register</button>
+        </form>
+
+        <div id="registerMessage" class="apply-confirmation"></div>
+    </div>
+</div>
+
+<!-- Staff Login Modal (Surveyor / In-Charge) -->
+<div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+        <h2>Staff Login</h2>
+        <p class="modal-sub">Login for Surveyors and In-Charge officers.</p>
+
+        <form id="loginForm" onsubmit="loginUser(event)">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+            <button type="submit" class="modal-submit">Login</button>
+        </form>
+
+        <div id="loginMessage" class="apply-confirmation"></div>
+    </div>
+</div>
+
+<!-- ============ SURVEYOR DASHBOARD PAGE ============ -->
+<div id="surveyorPage" class="dashboard">
+    <header>
+        <div class="logo">💧 OWSPS <span>Surveyor</span></div>
+        <div class="header-right">
+            <span id="surveyorUserName" class="user-name"></span>
+            <button class="logout" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main>
+        <h1>Surveyor Dashboard</h1>
+        <p class="sub">Review new applications, visit sites and submit your survey recommendation.</p>
+
+        <section class="stats">
+            <div>
+                <strong id="statPending">0</strong>
+                <span>Assigned to Me</span>
+            </div>
+            <div>
+                <strong id="statCompleted">0</strong>
+                <span>Completed Surveys</span>
+            </div>
+            <div>
+                <strong id="statTotal">0</strong>
+                <span>Total Applications</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>My Assigned Applications</h2>
+            <p class="panel-hint">Applications the In-Charge has assigned to you for a field survey.</p>
+            <table id="pendingTable">
+                <thead>
+                    <tr>
+                        <th>Tracking No</th>
+                        <th>Applicant</th>
+                        <th>Address</th>
+                        <th>Service Type</th>
+                        <th>Date Applied</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="pendingBody"></tbody>
+            </table>
+            <p id="pendingEmpty" class="empty-msg">No applications have been assigned to you yet.</p>
+        </section>
+
+        <section class="panel">
+            <h2>Survey History</h2>
+            <table id="historyTableSurveyor">
+                <thead>
+                    <tr>
+                        <th>Tracking No</th>
+                        <th>Applicant</th>
+                        <th>Recommendation</th>
+                        <th>Notes</th>
+                        <th>Date Applied</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBodySurveyor"></tbody>
+            </table>
+            <p id="historyEmptySurveyor" class="empty-msg">No surveys completed yet.</p>
+        </section>
+    </main>
+</div>
+
+<!-- Survey Report Modal -->
+<div class="modal-overlay" id="surveyModal">
+    <div class="modal-box modal-box-wide">
+        <button class="modal-close" onclick="closeModal('surveyModal')">&times;</button>
+        <h2>Submit Survey Report</h2>
+        <p class="modal-sub">Tracking No: <strong id="surveyTrackingNo"></strong></p>
+
+        <form id="surveyForm" onsubmit="submitSurvey(event)">
+            <label class="catalogue-label">Material Catalogue</label>
+            <p class="catalogue-hint">Enter the quantity of each material required for this connection. The estimated cost updates automatically.</p>
+            <table class="catalogue-table">
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Unit</th>
+                        <th>Unit Price</th>
+                        <th>Quantity</th>
+                        <th>Line Total</th>
+                    </tr>
+                </thead>
+                <tbody id="materialCatalogueBody"></tbody>
+            </table>
+
+            <div class="estimate-box">
+                <span>Estimated Cost</span>
+                <strong id="estimatedCostDisplay">$0.00</strong>
+            </div>
+
+            <label for="surveyNotes">Site Findings / Notes</label>
+            <textarea id="surveyNotes" rows="3" placeholder="Describe the site condition, distance to main line, etc." required></textarea>
+
+            <label for="surveyRecommendation">Recommendation</label>
+            <select id="surveyRecommendation" required>
+                <option value="">Select recommendation</option>
+                <option value="Approve">Recommend Approval</option>
+                <option value="Reject">Recommend Rejection</option>
+            </select>
+
+            <button type="submit" class="modal-submit">Submit Report to In-Charge</button>
+        </form>
+    </div>
+</div>
+
+<!-- Materials View Modal (read-only, used by In-Charge) -->
+<div class="modal-overlay" id="materialsViewModal">
+    <div class="modal-box modal-box-wide">
+        <button class="modal-close" onclick="closeModal('materialsViewModal')">&times;</button>
+        <h2>Survey Materials</h2>
+        <p class="modal-sub">Tracking No: <strong id="viewTrackingNo"></strong></p>
+        <table class="catalogue-table">
+            <thead>
+                <tr>
+                    <th>Material</th>
+                    <th>Unit</th>
+                    <th>Unit Price</th>
+                    <th>Quantity</th>
+                    <th>Line Total</th>
+                </tr>
+            </thead>
+            <tbody id="materialsViewBody"></tbody>
+        </table>
+        <div class="estimate-box">
+            <span>Estimated Cost</span>
+            <strong id="viewEstimatedCost">$0.00</strong>
+        </div>
+    </div>
+</div>
+
+<!-- ============ IN-CHARGE DASHBOARD PAGE ============ -->
+<div id="inchargePage" class="dashboard">
+    <header>
+        <div class="logo">💧 OWSPS <span>In-Charge</span></div>
+        <div class="header-right">
+            <span id="inchargeUserName" class="user-name"></span>
+            <button class="logout" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main>
+        <h1>In-Charge Dashboard</h1>
+        <p class="sub">Review surveyed applications and give final approval for water connections.</p>
+
+        <section class="stats stats-5">
+            <div>
+                <strong id="statUnassigned">0</strong>
+                <span>Unassigned</span>
+            </div>
+            <div>
+                <strong id="statAwaiting">0</strong>
+                <span>Awaiting Approval</span>
+            </div>
+            <div>
+                <strong id="statApproved">0</strong>
+                <span>Approved</span>
+            </div>
+            <div>
+                <strong id="statRejected">0</strong>
+                <span>Rejected</span>
+            </div>
+            <div>
+                <strong id="statTotalIncharge">0</strong>
+                <span>Total Applications</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>New Applications — Assign to Surveyor</h2>
+            <p class="panel-hint">Assign each new application to a registered surveyor for a field survey.</p>
+            <table id="newAppsTable">
+                <thead>
+                    <tr>
+                        <th>Tracking No</th>
+                        <th>Applicant</th>
+                        <th>Service Type</th>
+                        <th>Date Applied</th>
+                        <th>Assign Surveyor</th>
+                    </tr>
+                </thead>
+                <tbody id="newAppsBody"></tbody>
+            </table>
+            <p id="newAppsEmpty" class="empty-msg">No new applications to assign right now.</p>
+        </section>
+
+        <section class="panel">
+            <h2>Applications Awaiting Your Approval</h2>
+            <p class="panel-hint">Surveyed applications with the surveyor's material list, estimated cost and recommendation.</p>
+            <table id="awaitingTable">
+                <thead>
+                    <tr>
+                        <th>Tracking No</th>
+                        <th>Applicant</th>
+                        <th>Service Type</th>
+                        <th>Surveyor</th>
+                        <th>Recommendation</th>
+                        <th>Estimated Cost</th>
+                        <th>Materials</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="awaitingBody"></tbody>
+            </table>
+            <p id="awaitingEmpty" class="empty-msg">No surveyed applications are awaiting your approval.</p>
+        </section>
+
+        <section class="panel">
+            <h2>Decisions History</h2>
+            <table id="historyTableIncharge">
+                <thead>
+                    <tr>
+                        <th>Tracking No</th>
+                        <th>Applicant</th>
+                        <th>Service Type</th>
+                        <th>Final Status</th>
+                        <th>Date Applied</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBodyIncharge"></tbody>
+            </table>
+            <p id="historyEmptyIncharge" class="empty-msg">No decisions made yet.</p>
+        </section>
+    </main>
+</div>
+
+<script>
+    /* ===================== Page switching ===================== */
+    function showPage(id) {
+        ['publicPage', 'surveyorPage', 'inchargePage'].forEach(function (p) {
+            document.getElementById(p).style.display = (p === id) ? 'block' : 'none';
+        });
+    }
+
+    function openModal(id) {
+        document.getElementById(id).style.display = 'flex';
+    }
+    function closeModal(id) {
+        document.getElementById(id).style.display = 'none';
+    }
+
+    /* ===================== Storage helpers ===================== */
+    function getUsers() {
+        return JSON.parse(localStorage.getItem('owsps_users') || '[]');
+    }
+    function saveUsers(users) {
+        localStorage.setItem('owsps_users', JSON.stringify(users));
+    }
+    function getApplications() {
+        return JSON.parse(localStorage.getItem('owsps_applications') || '[]');
+    }
+    function saveApplications(apps) {
+        localStorage.setItem('owsps_applications', JSON.stringify(apps));
+    }
+    function getCurrentUser() {
+        return JSON.parse(localStorage.getItem('owsps_current_user') || 'null');
+    }
+
+    /* ===================== Public: nav triggers ===================== */
+    document.querySelectorAll('.apply').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+            e.preventDefault();
+            openModal('applyModal');
+        });
+    });
+    document.querySelectorAll('.register').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+            e.preventDefault();
+            openModal('registerModal');
+        });
+    });
+    document.querySelectorAll('.login').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+            e.preventDefault();
+            openModal('loginModal');
+        });
+    });
+
+    /* ===================== Apply ===================== */
+    function submitApplication(event) {
+        event.preventDefault();
+
+        var name = document.getElementById('appName').value.trim();
+        var email = document.getElementById('appEmail').value.trim();
+        var phone = document.getElementById('appPhone').value.trim();
+        var address = document.getElementById('appAddress').value.trim();
+        var service = document.getElementById('appService').value;
+
+        var trackingNo = 'OWSPS-' + Math.floor(100000 + Math.random() * 900000);
+
+        var apps = getApplications();
+        apps.push({
+            trackingNo: trackingNo,
+            applicantName: name,
+            email: email,
+            phone: phone,
+            address: address,
+            serviceType: service,
+            status: 'Pending Assignment',
+            assignedSurveyorEmail: '',
+            assignedSurveyorName: '',
+            surveyorNotes: '',
+            recommendation: '',
+            materials: [],
+            estimatedCost: 0,
+            dateApplied: new Date().toLocaleDateString()
+        });
+        saveApplications(apps);
+
+        document.getElementById('applyForm').style.display = 'none';
+        var confirmation = document.getElementById('applyConfirmation');
+        confirmation.innerHTML =
+            '<strong>Application submitted successfully!</strong><br>' +
+            'Thank you, ' + name + '. Your <em>' + service + '</em> request has been received.<br>' +
+            'Your tracking number is <strong>' + trackingNo + '</strong>, which has been sent to <strong>' + email + '</strong>.';
+        confirmation.style.display = 'block';
+    }
+
+    /* ===================== Track ===================== */
+    function trackApplication(inputId, resultId) {
+        var input = document.getElementById(inputId);
+        var result = document.getElementById(resultId);
+        var value = input.value.trim();
+
+        if (!value) {
+            result.innerHTML = 'Please enter a tracking number.';
+            result.style.color = '#c0392b';
+            result.style.display = 'block';
+            return;
+        }
+
+        var apps = getApplications();
+        var app = apps.find(function (a) { return a.trackingNo === value; });
+
+        if (!app) {
+            result.innerHTML = 'No application found with that tracking number.';
+            result.style.color = '#c0392b';
+            result.style.display = 'block';
+            return;
+        }
+
+        var statusText = app.status === 'Completed' || app.status === 'Approved' ? 'Completed' : app.status;
+        var isCompleted = statusText === 'Completed';
+
+        if (isCompleted) {
+            var invoice = buildInvoiceData(app);
+            result.innerHTML =
+                'Application <strong>' + value + '</strong> status: <strong>' + statusText + '</strong><br><br>' +
+                '<div style="background:#f6fafc;border:1px solid #dfeaf3;padding:12px;border-radius:10px;">' +
+                    '<strong>Automated Invoice</strong><br>' +
+                    '<div style="margin-top:8px;">' +
+                        (app.materials && app.materials.length ?
+                            app.materials.map(function (m) {
+                                return '<div>' + m.name + ' &mdash; ' + m.qty + ' ' + m.unit + ' &mdash; ' + formatCurrency(m.lineTotal) + '</div>';
+                            }).join('') :
+                            '<div>No materials recorded.</div>') +
+                    '</div>' +
+                    '<div style="margin-top:10px;font-weight:700;">Total: ' + formatCurrency(app.estimatedCost || 0) + '</div>' +
+                '</div>' +
+                '<br><a href="' + invoice.url + '" download="' + invoice.filename + '" style="display:inline-block;background:#0c6fc4;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;">Download Invoice</a>';
+            result.style.color = '#0877c9';
+        } else {
+            result.innerHTML = 'Application <strong>' + value + '</strong> status: <strong>' + app.status + '</strong>';
+            result.style.color = '#0877c9';
+        }
+        result.style.display = 'block';
+    }
+
+    /* ===================== Register / Login ===================== */
+    function registerUser(event) {
+        event.preventDefault();
+
+        var role = document.getElementById('regRole').value;
+        var name = document.getElementById('regName').value.trim();
+        var email = document.getElementById('regEmail').value.trim();
+        var phone = document.getElementById('regPhone').value.trim();
+        var password = document.getElementById('regPassword').value;
+        var confirm = document.getElementById('regConfirm').value;
+
+        var msg = document.getElementById('registerMessage');
+
+        if (password !== confirm) {
+            msg.style.color = '#c0392b';
+            msg.innerHTML = 'Passwords do not match.';
+            msg.style.display = 'block';
+            return;
+        }
+
+        var users = getUsers();
+        if (users.some(function (u) { return u.email === email; })) {
+            msg.style.color = '#c0392b';
+            msg.innerHTML = 'An account with this email already exists.';
+            msg.style.display = 'block';
+            return;
+        }
+
+        users.push({ role: role, name: name, email: email, phone: phone, password: password });
+        saveUsers(users);
+
+        document.getElementById('registerForm').style.display = 'none';
+        msg.style.color = '#06458f';
+        msg.innerHTML = 'Registration successful! You can now close this window and log in as ' +
+            (role === 'surveyor' ? 'a Surveyor.' : 'an In-Charge officer.');
+        msg.style.display = 'block';
+    }
+
+    function loginUser(event) {
+        event.preventDefault();
+
+        var email = document.getElementById('loginEmail').value.trim();
+        var password = document.getElementById('loginPassword').value;
+        var msg = document.getElementById('loginMessage');
+
+        var users = getUsers();
+        var user = users.find(function (u) { return u.email === email && u.password === password; });
+
+        if (!user) {
+            msg.style.color = '#c0392b';
+            msg.innerHTML = 'Invalid email or password.';
+            msg.style.display = 'block';
+            return;
+        }
+
+        localStorage.setItem('owsps_current_user', JSON.stringify(user));
+        closeModal('loginModal');
+        enterDashboard(user);
+    }
+
+    function logout() {
+        localStorage.removeItem('owsps_current_user');
+        showPage('publicPage');
+    }
+
+    var currentSessionUser = null;
+
+    function enterDashboard(user) {
+        currentSessionUser = user;
+        if (user.role === 'surveyor') {
+            document.getElementById('surveyorUserName').textContent = user.name;
+            showPage('surveyorPage');
+            renderSurveyor();
+        } else {
+            document.getElementById('inchargeUserName').textContent = user.name;
+            showPage('inchargePage');
+            renderIncharge();
+        }
+    }
+
+    /* ===================== Material Catalogue ===================== */
+    var MATERIAL_CATALOGUE = [
+        { id: 'pvc50',  name: 'PVC Pipe (50mm)',    unit: 'meter', price: 15000 },
+        { id: 'pvc100', name: 'PVC Pipe (100mm)',   unit: 'meter', price: 20000 },
+        { id: 'meter',  name: 'Water Meter',        unit: 'unit',  price: 30000 },
+        { id: 'valve',  name: 'Gate Valve',         unit: 'unit',  price: 20000 },
+        { id: 'fit',    name: 'Pipe Fittings Set',  unit: 'set',   price: 40000 },
+        { id: 'tap',    name: 'Tap / Faucet',       unit: 'unit',  price: 12000 },
+        { id: 'cement', name: 'Cement',             unit: 'bag',   price: 10000 },
+        { id: 'labor',  name: 'Excavation Labor',   unit: 'meter', price: 10000 }
+    ];
+
+    function formatCurrency(n) {
+        return 'Tshs ' + Number(n || 0).toFixed(2);
+    }
+
+    function buildInvoiceData(app) {
+        var materials = (app.materials || []).map(function (m) {
+            return [m.name, m.qty, m.unit, formatCurrency(m.price), formatCurrency(m.lineTotal)].join(' | ');
+        });
+        var invoiceText = [
+            'OWSPS Automated Invoice',
+            'Tracking Number: ' + app.trackingNo,
+            'Applicant: ' + (app.applicantName || 'N/A'),
+            'Service: ' + (app.serviceType || 'N/A'),
+            '',
+            'Materials:',
+            materials.length ? materials.join('\n') : 'No materials selected.',
+            '',
+            'Total Estimated Cost: ' + formatCurrency(app.estimatedCost || 0),
+            '',
+            'Status: Completed'
+        ].join('\n');
+
+        var blob = new Blob([invoiceText], { type: 'text/plain;charset=utf-8' });
+        return {
+            text: invoiceText,
+            url: URL.createObjectURL(blob),
+            filename: 'invoice-' + app.trackingNo + '.txt'
+        };
+    }
+
+    function populateMaterialCatalogue() {
+        var body = document.getElementById('materialCatalogueBody');
+        body.innerHTML = '';
+        MATERIAL_CATALOGUE.forEach(function (m) {
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td>' + m.name + '</td>' +
+                '<td>' + m.unit + '</td>' +
+                '<td>' + formatCurrency(m.price) + '</td>' +
+                '<td><input type="number" min="0" step="1" value="0" class="qty-input" data-id="' + m.id + '" data-price="' + m.price + '" oninput="recalcEstimate()"></td>' +
+                '<td class="line-total" id="lineTotal_' + m.id + '">' + formatCurrency(0) + '</td>';
+            body.appendChild(tr);
+        });
+        recalcEstimate();
+    }
+
+    function recalcEstimate() {
+        var total = 0;
+        document.querySelectorAll('#materialCatalogueBody .qty-input').forEach(function (input) {
+            var qty = parseFloat(input.value) || 0;
+            var price = parseFloat(input.dataset.price);
+            var lineTotal = qty * price;
+            total += lineTotal;
+            document.getElementById('lineTotal_' + input.dataset.id).textContent = formatCurrency(lineTotal);
+        });
+        document.getElementById('estimatedCostDisplay').textContent = formatCurrency(total);
+    }
+
+    function collectSelectedMaterials() {
+        var materials = [];
+        document.querySelectorAll('#materialCatalogueBody .qty-input').forEach(function (input) {
+            var qty = parseFloat(input.value) || 0;
+            if (qty > 0) {
+                var m = MATERIAL_CATALOGUE.find(function (x) { return x.id === input.dataset.id; });
+                materials.push({ name: m.name, unit: m.unit, price: m.price, qty: qty, lineTotal: qty * m.price });
+            }
+        });
+        return materials;
+    }
+
+    /* ===================== Surveyor dashboard ===================== */
+    var activeTrackingNo = null;
+
+    function openSurveyModal(trackingNo) {
+        activeTrackingNo = trackingNo;
+        document.getElementById('surveyTrackingNo').textContent = trackingNo;
+        document.getElementById('surveyForm').reset();
+        populateMaterialCatalogue();
+        openModal('surveyModal');
+    }
+
+    function submitSurvey(event) {
+        event.preventDefault();
+        var materials = collectSelectedMaterials();
+
+        if (materials.length === 0) {
+            alert('Please enter a quantity for at least one material before submitting.');
+            return;
+        }
+
+        var notes = document.getElementById('surveyNotes').value.trim();
+        var recommendation = document.getElementById('surveyRecommendation').value;
+        var estimatedCost = materials.reduce(function (sum, m) { return sum + m.lineTotal; }, 0);
+
+        var apps = getApplications();
+        var app = apps.find(function (a) { return a.trackingNo === activeTrackingNo; });
+        if (app) {
+            app.status = 'Surveyed';
+            app.surveyorNotes = notes;
+            app.recommendation = recommendation;
+            app.materials = materials;
+            app.estimatedCost = estimatedCost;
+        }
+        saveApplications(apps);
+        closeModal('surveyModal');
+        renderSurveyor();
+    }
+
+    function renderSurveyor() {
+        var apps = getApplications();
+        var myEmail = currentSessionUser ? currentSessionUser.email : '';
+        var assigned = apps.filter(function (a) { return a.status === 'Assigned' && a.assignedSurveyorEmail === myEmail; });
+        var myHistory = apps.filter(function (a) {
+            return a.assignedSurveyorEmail === myEmail && (a.status === 'Surveyed' || a.status === 'Completed' || a.status === 'Approved' || a.status === 'Rejected');
+        });
+
+        document.getElementById('statPending').textContent = assigned.length;
+        document.getElementById('statCompleted').textContent = myHistory.length;
+        document.getElementById('statTotal').textContent = assigned.length + myHistory.length;
+
+        var pendingBody = document.getElementById('pendingBody');
+        pendingBody.innerHTML = '';
+        assigned.forEach(function (a) {
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td>' + a.trackingNo + '</td>' +
+                '<td>' + a.applicantName + '</td>' +
+                '<td>' + a.address + '</td>' +
+                '<td>' + a.serviceType + '</td>' +
+                '<td>' + a.dateApplied + '</td>' +
+                '<td><button class="action-btn" onclick="openSurveyModal(\'' + a.trackingNo + '\')">Conduct Survey</button></td>';
+            pendingBody.appendChild(tr);
+        });
+        document.getElementById('pendingEmpty').style.display = assigned.length ? 'none' : 'block';
+        document.getElementById('pendingTable').style.display = assigned.length ? 'table' : 'none';
+
+        var historyBody = document.getElementById('historyBodySurveyor');
+        historyBody.innerHTML = '';
+        myHistory.forEach(function (a) {
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td>' + a.trackingNo + '</td>' +
+                '<td>' + a.applicantName + '</td>' +
+                '<td>' + (a.recommendation || '-') + '</td>' +
+                '<td>' + formatCurrency(a.estimatedCost || 0) + '</td>' +
+                '<td>' + a.dateApplied + '</td>';
+            historyBody.appendChild(tr);
+        });
+        document.getElementById('historyEmptySurveyor').style.display = myHistory.length ? 'none' : 'block';
+        document.getElementById('historyTableSurveyor').style.display = myHistory.length ? 'table' : 'none';
+    }
+
+    /* ===================== In-Charge dashboard ===================== */
+    function getSurveyors() {
+        return getUsers().filter(function (u) { return u.role === 'surveyor'; });
+    }
+
+    function assignSurveyor(trackingNo) {
+        var select = document.getElementById('assignSelect_' + trackingNo);
+        var email = select.value;
+        if (!email) {
+            alert('Please choose a surveyor first.');
+            return;
+        }
+        var surveyor = getSurveyors().find(function (s) { return s.email === email; });
+
+        var apps = getApplications();
+        var app = apps.find(function (a) { return a.trackingNo === trackingNo; });
+        if (app) {
+            app.status = 'Assigned';
+            app.assignedSurveyorEmail = surveyor.email;
+            app.assignedSurveyorName = surveyor.name;
+        }
+        saveApplications(apps);
+        renderIncharge();
+    }
+
+    function decide(trackingNo, decision) {
+        var apps = getApplications();
+        var app = apps.find(function (a) { return a.trackingNo === trackingNo; });
+        if (app) {
+            if (decision === 'Approved') {
+                app.status = 'Completed';
+            } else if (decision === 'Assigned' || decision === 'Reject' || decision === 'Rejected') {
+                // Return to assigned state so the surveyor can revise and resubmit
+                app.status = 'Assigned';
+            } else {
+                app.status = decision;
+            }
+        }
+        saveApplications(apps);
+        renderIncharge();
+    }
+
+    function viewMaterials(trackingNo) {
+        var apps = getApplications();
+        var app = apps.find(function (a) { return a.trackingNo === trackingNo; });
+        if (!app) return;
+
+        document.getElementById('viewTrackingNo').textContent = trackingNo;
+        var body = document.getElementById('materialsViewBody');
+        body.innerHTML = '';
+        (app.materials || []).forEach(function (m) {
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td>' + m.name + '</td>' +
+                '<td>' + m.unit + '</td>' +
+                '<td>' + formatCurrency(m.price) + '</td>' +
+                '<td>' + m.qty + '</td>' +
+                '<td>' + formatCurrency(m.lineTotal) + '</td>';
+            body.appendChild(tr);
+        });
+        document.getElementById('viewEstimatedCost').textContent = formatCurrency(app.estimatedCost || 0);
+        openModal('materialsViewModal');
+    }
+
+    function renderIncharge() {
+        var apps = getApplications();
+        var unassigned = apps.filter(function (a) { return a.status === 'Pending Assignment'; });
+        var awaiting = apps.filter(function (a) { return a.status === 'Surveyed'; });
+        var approved = apps.filter(function (a) { return a.status === 'Completed' || a.status === 'Approved'; });
+        var rejected = apps.filter(function (a) { return a.status === 'Rejected'; });
+        var decided = approved.concat(rejected);
+
+        document.getElementById('statUnassigned').textContent = unassigned.length;
+        document.getElementById('statAwaiting').textContent = awaiting.length;
+        document.getElementById('statApproved').textContent = approved.length;
+        document.getElementById('statRejected').textContent = rejected.length;
+        document.getElementById('statTotalIncharge').textContent = apps.length;
+
+        var surveyors = getSurveyors();
+        var newAppsBody = document.getElementById('newAppsBody');
+        newAppsBody.innerHTML = '';
+        unassigned.forEach(function (a) {
+            var options = '<option value="">Select surveyor</option>';
+            surveyors.forEach(function (s) {
+                options += '<option value="' + s.email + '">' + s.name + '</option>';
+            });
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td>' + a.trackingNo + '</td>' +
+                '<td>' + a.applicantName + '</td>' +
+                '<td>' + a.serviceType + '</td>' +
+                '<td>' + a.dateApplied + '</td>' +
+                '<td class="action-cell">' +
+                    '<select id="assignSelect_' + a.trackingNo + '" class="assign-select">' + options + '</select>' +
+                    '<button class="action-btn" onclick="assignSurveyor(\'' + a.trackingNo + '\')">Assign</button>' +
+                '</td>';
+            newAppsBody.appendChild(tr);
+        });
+        document.getElementById('newAppsEmpty').style.display = unassigned.length ? 'none' : 'block';
+        document.getElementById('newAppsTable').style.display = unassigned.length ? 'table' : 'none';
+        if (unassigned.length && surveyors.length === 0) {
+            document.getElementById('newAppsEmpty').style.display = 'block';
+            document.getElementById('newAppsEmpty').textContent = 'No surveyors are registered yet, so new applications cannot be assigned.';
+            document.getElementById('newAppsTable').style.display = 'none';
+        }
+
+        var awaitingBody = document.getElementById('awaitingBody');
+        awaitingBody.innerHTML = '';
+        awaiting.forEach(function (a) {
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td>' + a.trackingNo + '</td>' +
+                '<td>' + a.applicantName + '</td>' +
+                '<td>' + a.serviceType + '</td>' +
+                '<td>' + a.assignedSurveyorName + '</td>' +
+                '<td>' + a.recommendation + '</td>' +
+                '<td>' + formatCurrency(a.estimatedCost || 0) + '</td>' +
+                '<td><button class="action-btn" onclick="viewMaterials(\'' + a.trackingNo + '\')">View</button></td>' +
+                '<td class="action-cell">' +
+                    '<button class="approve-btn" onclick="decide(\'' + a.trackingNo + '\',\'Approved\')">Approve</button>' +
+                    '<button class="reject-btn" onclick="decide(\'' + a.trackingNo + '\',\'Assigned\')">Reject</button>' +
+                '</td>';
+            awaitingBody.appendChild(tr);
+        });
+        document.getElementById('awaitingEmpty').style.display = awaiting.length ? 'none' : 'block';
+        document.getElementById('awaitingTable').style.display = awaiting.length ? 'table' : 'none';
+
+        var historyBody = document.getElementById('historyBodyIncharge');
+        historyBody.innerHTML = '';
+        decided.forEach(function (a) {
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td>' + a.trackingNo + '</td>' +
+                '<td>' + a.applicantName + '</td>' +
+                '<td>' + a.serviceType + '</td>' +
+                '<td><span class="status-tag ' + a.status.toLowerCase() + '">' + a.status + '</span></td>' +
+                '<td>' + a.dateApplied + '</td>';
+            historyBody.appendChild(tr);
+        });
+        document.getElementById('historyEmptyIncharge').style.display = decided.length ? 'none' : 'block';
+        document.getElementById('historyTableIncharge').style.display = decided.length ? 'table' : 'none';
+    }
+
+    /* ===================== Init: stay logged in on refresh ===================== */
+    (function init() {
+        var user = getCurrentUser();
+        if (user && (user.role === 'surveyor' || user.role === 'incharge')) {
+            enterDashboard(user);
+        } else {
+            showPage('publicPage');
+        }
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OWSPS - Staff Registration & Login</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            color: #12345b;
+            background: #f3f8fd;
+            min-height: 100vh;
+        }
+        header {
+            height: 75px;
+            padding: 0 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #06458f;
+            color: white;
+        }
+        .logo { font-size: 21px; font-weight: bold; }
+        nav { display: flex; gap: 25px; }
+        nav a { color: white; text-decoration: none; font-size: 14px; }
+        nav a:hover { text-decoration: underline; }
+        .buttons { display: flex; gap: 10px; }
+        .buttons a {
+            padding: 10px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+        }
+        .login { border: 1px solid white; }
+        .register, .apply { background: #0795ee; }
+
+        .page-wrap {
+            max-width: 960px;
+            margin: 40px auto;
+            padding: 0 20px 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .form-card {
+            background: white;
+            border-radius: 14px;
+            padding: 35px;
+            box-shadow: 0 15px 40px #0002;
+            border: 1px solid #e4eaf1;
+        }
+        .form-card h2 {
+            color: #092f62;
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        .form-card .sub {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        .form-card label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #12345b;
+            margin: 14px 0 6px;
+        }
+        .form-card input,
+        .form-card select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .form-card input:focus,
+        .form-card select:focus {
+            border-color: #0877c9;
+        }
+        .submit-btn {
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #0877c9;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .submit-btn:hover { background: #06458f; }
+        .message {
+            display: none;
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .message.success {
+            background: #eaf6ff;
+            border: 1px solid #b9e2ff;
+            color: #06458f;
+        }
+        .message.error {
+            background: #fdecea;
+            border: 1px solid #f5c6c0;
+            color: #c0392b;
+        }
+        .note {
+            margin-top: 30px;
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+        }
+        .note a { color: #0877c9; }
+        footer {
+            padding: 30px 8%;
+            background: #032d69;
+            color: white;
+            text-align: center;
+        }
+        footer p { margin-top: 6px; color: #b7cee5; font-size: 13px; }
+        @media (max-width: 700px) {
+            .page-wrap { grid-template-columns: 1fr; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">💧 OWSPS</div>
+        <nav>
+            <a href="1-application-form.html">Apply</a>
+            <a href="4-tracking-invoice.html">Track Application</a>
+            <a href="3-registration-login.html">Staff Login</a>
+        </nav>
+        <div class="buttons">
+            <a href="1-application-form.html" class="apply">Apply Water Service →</a>
+            <a href="3-registration-login.html" class="login">Login</a>
+            <a href="3-registration-login.html" class="register">Register</a>
+        </div>
+    </header>
+
+    <div class="page-wrap">
+        <!-- Registration Card -->
+        <div class="form-card">
+            <h2>Staff Registration</h2>
+            <p class="sub">For Surveyors and In-Charge officers only.</p>
+
+            <form id="registerForm" onsubmit="registerUser(event)">
+                <label for="regRole">Role</label>
+                <select id="regRole" required>
+                    <option value="">Select your role</option>
+                    <option value="surveyor">Surveyor</option>
+                    <option value="incharge">In-Charge</option>
+                </select>
+
+                <label for="regName">Full Name</label>
+                <input type="text" id="regName" placeholder="Enter your full name" required>
+
+                <label for="regEmail">Email Address</label>
+                <input type="email" id="regEmail" placeholder="Enter your email" required>
+
+                <label for="regPhone">Phone Number</label>
+                <input type="tel" id="regPhone" placeholder="Enter your phone number" required>
+
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" placeholder="Create a password" required minlength="4">
+
+                <label for="regConfirm">Confirm Password</label>
+                <input type="password" id="regConfirm" placeholder="Re-enter password" required minlength="4">
+
+                <button type="submit" class="submit-btn">Register</button>
+            </form>
+            <div id="registerMessage" class="message"></div>
+        </div>
+
+        <!-- Login Card -->
+        <div class="form-card">
+            <h2>Staff Login</h2>
+            <p class="sub">Login for Surveyors and In-Charge officers.</p>
+
+            <form id="loginForm" onsubmit="loginUser(event)">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+            <div id="loginMessage" class="message"></div>
+        </div>
+    </div>
+
+    <p class="note">
+        After login you will be taken to the
+        <a href="2-surveyor-incharge-dashboard.html">Staff Dashboard</a>.
+        Public users can
+        <a href="1-application-form.html">apply for water service</a> or
+        <a href="4-tracking-invoice.html">track an application</a>.
+    </p>
+
+    <footer>
+        <h2>💧 OWSPS</h2>
+        <p>Municipal Water Authority</p>
+        <p>© 2026 OWSPS. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function getUsers() {
+            return JSON.parse(localStorage.getItem('owsps_users') || '[]');
+        }
+        function saveUsers(users) {
+            localStorage.setItem('owsps_users', JSON.stringify(users));
+        }
+        function getCurrentUser() {
+            return JSON.parse(localStorage.getItem('owsps_current_user') || 'null');
+        }
+
+        function registerUser(event) {
+            event.preventDefault();
+
+            var role = document.getElementById('regRole').value;
+            var name = document.getElementById('regName').value.trim();
+            var email = document.getElementById('regEmail').value.trim();
+            var phone = document.getElementById('regPhone').value.trim();
+            var password = document.getElementById('regPassword').value;
+            var confirm = document.getElementById('regConfirm').value;
+
+            var msg = document.getElementById('registerMessage');
+
+            if (password !== confirm) {
+                msg.className = 'message error';
+                msg.innerHTML = 'Passwords do not match.';
+                msg.style.display = 'block';
+                return;
+            }
+
+            var users = getUsers();
+            if (users.some(function (u) { return u.email === email; })) {
+                msg.className = 'message error';
+                msg.innerHTML = 'An account with this email already exists.';
+                msg.style.display = 'block';
+                return;
+            }
+
+            users.push({ role: role, name: name, email: email, phone: phone, password: password });
+            saveUsers(users);
+
+            document.getElementById('registerForm').reset();
+            msg.className = 'message success';
+            msg.innerHTML = 'Registration successful! You can now log in as ' +
+                (role === 'surveyor' ? 'a Surveyor.' : 'an In-Charge officer.');
+            msg.style.display = 'block';
+        }
+
+        function loginUser(event) {
+            event.preventDefault();
+
+            var email = document.getElementById('loginEmail').value.trim();
+            var password = document.getElementById('loginPassword').value;
+            var msg = document.getElementById('loginMessage');
+
+            var users = getUsers();
+            var user = users.find(function (u) { return u.email === email && u.password === password; });
+
+            if (!user) {
+                msg.className = 'message error';
+                msg.innerHTML = 'Invalid email or password.';
+                msg.style.display = 'block';
+                return;
+            }
+
+            localStorage.setItem('owsps_current_user', JSON.stringify(user));
+            msg.className = 'message success';
+            msg.innerHTML = 'Login successful! Redirecting to dashboard…';
+            msg.style.display = 'block';
+
+            setTimeout(function () {
+                window.location.href = '2-surveyor-incharge-dashboard.html';
+            }, 800);
+        }
+
+        // If already logged in, offer direct link to dashboard
+        (function () {
+            var user = getCurrentUser();
+            if (user && (user.role === 'surveyor' || user.role === 'incharge')) {
+                var loginMsg = document.getElementById('loginMessage');
+                loginMsg.className = 'message success';
+                loginMsg.innerHTML = 'You are already logged in as <strong>' + user.name +
+                    '</strong> (' + user.role + '). <a href="2-surveyor-incharge-dashboard.html">Go to Dashboard</a>';
+                loginMsg.style.display = 'block';
+            }
+        })();
+    </script>
+</body>
+</html>
